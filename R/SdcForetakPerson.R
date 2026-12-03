@@ -102,8 +102,9 @@
 #' @importFrom GaussSuppression GaussSuppressionFromData NcontributorsHolding Ncontributors GaussSuppressDec SuppressionFromDecimals MaxContribution
 #' @importFrom SSBtools WildcardGlobbingVector SortRows RowGroups Match CheckInput
 #' @importFrom methods hasArg
-#' @importFrom stats aggregate delete.response formula terms
+#' @importFrom stats aggregate delete.response formula terms setNames
 #' @importFrom utils flush.console head
+#' @importFrom rlang warn
 #' @examples
 #' 
 #' prikkeVarA <- c("arb_fylke", "ARB_ARBKOMM", "nar8", "sektor")
@@ -528,8 +529,8 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
                                           secondaryZeros = secondaryZeros,
                                           primary = Primary_FRTK_VIRK_UNIK_sektor_here, 
                                           singleton = NULL, singletonMethod = "none", preAggregate = preAggregate,
-                                          sector = sector, private = private, #output = "publish_inner",
-                                          output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
+                                          sector = sector, private = private, 
+                                          output = "publish_inner", # output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
                                           nRep = nRep, digits = digitsA,  mismatchWarning = digitsB, 
                                           iWait = iWait,
                                           k1 = k1, k2 = k2, pPercent =  pPercent, 
@@ -547,8 +548,8 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
                                           secondaryZeros = secondaryZeros,
                                           primary = Primary_FRTK_VIRK_UNIK_sektor_here, 
                                           singleton = NULL, singletonMethod = "none", preAggregate = preAggregate,
-                                          sector = sector, private = private, #output = "publish_inner",
-                                          output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
+                                          sector = sector, private = private, 
+                                          output = "publish_inner", # output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
                                           nRep = nRep, digits = digitsA,  mismatchWarning = digitsB, 
                                           iWait = iWait,
                                           k1 = k1, k2 = k2, pPercent =  pPercent, 
@@ -560,6 +561,26 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
           }
           
           if(!is.null(formula_decimal)){
+            b <- a$publish
+            a <- a$inner
+            if(any(b$unsafe)){
+              b <- cbind(term_labels = SSBtools::output_term_labels(b), b)
+              b <- b[b$unsafe, , drop = FALSE]
+              b <- b[order(b$freq, decreasing = TRUE), , drop = FALSE]
+              is_diff <- grepl("diff_(1_2|2_1)", b$term_labels)
+              is_diff_extra <- grepl("diff_(1_2|2_1)_[0-9]{3}(:|$)", b$term_labels)
+              is_no_diff <- !is_diff 
+              is_diff_simple <- is_diff & !is_diff_extra
+              
+              s0 <- paste(nrow(b), "unsafe primary cells in GaussSuppressionFromData output")
+              
+              rlang::warn(c(
+                i = s0,
+                group_message(b, is_no_diff, "vanlige", "x", 10),
+                group_message(b, is_diff_simple, "enkel diff", "!", 5),
+                group_message(b, is_diff_extra, "diff_ekstra", "*", 3)
+              ))
+            }
             # names(a)[names(a) == freqVar] <- "freq"
             return(a[names(a) != "narWeight"])
           }
@@ -822,7 +843,23 @@ candidates_ignore_vars <- function(ignore_vars, ..., crossTable) {
 }
 
 
-
+group_message <- function(b, index, label, symbol, n) {
+  count <- sum(index)
+  if (count == 0L) return(NULL)
+  
+  i <- head(which(index), n)
+  
+  details <- paste(
+    paste0(b$term_labels[i], "(", b$freq[i], ")"),
+    collapse = ", "
+  )
+  
+  if (count > n) {
+    details <- paste0(details, ", ...")
+  }
+  
+  setNames(paste0(count, " ", label, ": ", details), symbol)
+}
 
 
 

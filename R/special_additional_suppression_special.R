@@ -17,7 +17,8 @@ special_additional_suppression_special <- function(data, ...,
                    fun = GaussSuppressionFromData_special,    
                    hidden = GaussSuppression::PrimaryFromSuppressedData, 
                    forced = GaussSuppression::ForcedFromSuppressedData, 
-                   suppressedData = suppressedData)
+                   suppressedData = suppressedData,
+                   whenPrimaryForced = NULL)
   
 
 }
