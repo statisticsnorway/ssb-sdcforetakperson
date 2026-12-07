@@ -574,6 +574,13 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
               
               s0 <- paste(nrow(b), "unsafe primary cells in GaussSuppressionFromData output")
               
+              try({
+                b$term_labels <- vapply(seq_len(nrow(b)), function(i) {
+                  vars <- strsplit(b$term_labels[i], ":", fixed = TRUE)[[1]]
+                  paste(b[i, vars], collapse = ":")
+                }, character(1))
+              }, silent = TRUE)
+              
               rlang::warn(c(
                 i = s0,
                 group_message(b, is_no_diff, "vanlige", "x", 10),
