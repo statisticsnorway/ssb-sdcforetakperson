@@ -577,7 +577,7 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
               try({
                 b$term_labels <- vapply(seq_len(nrow(b)), function(i) {
                   vars <- strsplit(b$term_labels[i], ":", fixed = TRUE)[[1]]
-                  paste(b[i, vars], collapse = ":")
+                  paste(paste0(vars, "-", b[i, vars]), collapse = ":")
                 }, character(1))
               }, silent = TRUE)
               
