@@ -33,11 +33,13 @@ importFrom(SSBtools,
 )
 importFrom(SmallCountRounding,PLSrounding)
 importFrom(methods,hasArg)
+importFrom(rlang,warn)
 importFrom(stats,
   aggregate,
   delete.response,
   formula,
   runif,
+  setNames,
   terms
 )
 importFrom(utils,

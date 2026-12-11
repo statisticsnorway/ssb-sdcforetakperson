@@ -90,14 +90,21 @@
 #'        `collapseAware = TRUE` (default). 
 #'        Ellers vil ikke differanseceller være beskyttet.  
 #'        Parameteren er med slik at effekten av denne kan undersøkes. 
+#' @param decimal_1 Tidligere desimaltall-output relatert til den første nace-koden, i hendhold til spesifiseringen av `double_vars`.
+#'        Ny output vil bestå av nye desimaltall for begge-nacekodene, men det er tatt hensyn til `decimal_1` på en slik måte 
+#'        at prikkingen forblir uendret.  
+#'        Når `decimal_1` er input skal det være unødvendig å spesifisere `double_priority`.
+#'         Se eksempler på [SdcForetakPerson_extra_details]
+#' @param decimal_2 Tidligere desimaltall-output relatert til den andre nace-koden. 
 #' 
 #' @return data frame 
 #' @export
 #' @importFrom GaussSuppression GaussSuppressionFromData NcontributorsHolding Ncontributors GaussSuppressDec SuppressionFromDecimals MaxContribution
 #' @importFrom SSBtools WildcardGlobbingVector SortRows RowGroups Match CheckInput
 #' @importFrom methods hasArg
-#' @importFrom stats aggregate delete.response formula terms
+#' @importFrom stats aggregate delete.response formula terms setNames
 #' @importFrom utils flush.console head
+#' @importFrom rlang warn
 #' @examples
 #' 
 #' prikkeVarA <- c("arb_fylke", "ARB_ARBKOMM", "nar8", "sektor")
@@ -243,7 +250,9 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
                             use_diff_groups = FALSE,
                             linkedGauss = FALSE,
                             linked_table = 0,
-                            collapseAware = TRUE){
+                            collapseAware = TRUE,
+                            decimal_1 = NULL,
+                            decimal_2 = NULL){
   
   argOutput <- get0("GaussSuppressionFromData_argOutput", ifnotfound = "publish") # special input for testing from global environment
   
@@ -256,6 +265,17 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
     decimal_warning <- FALSE
   }
   
+  if(is.null(double_vars)) {
+    if(!is.null(decimal_1) | !is.null(decimal_2)) {
+      warning("decimal_1 og decimal_2 ignoreres når double_vars ikke er spesifisert")
+    } 
+  } else {
+    if(!is.null(decimal_1) & !is.null(decimal_2)) {
+      stop("Både decimal_1 og decimal_2 kan ikke spesifiseres samtidig")
+    }
+  }
+  
+  input_d <- 0
   
   if (is.null(output)) 
     output = "rounded"
@@ -322,6 +342,22 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
     }
     formula_decimal <- between
     if (!is.null(double_vars)) {
+      if (!is.null(decimal_1)) {
+        input_decimal <- decimal_1
+        input_d <- 1
+      } else if (!is.null(decimal_2)) {
+        input_decimal <- decimal_2
+        input_d <- 2
+      } 
+      if (input_d) {
+        input_d_double_vars <- double_vars
+        for (i in seq_along(double_vars)) {
+          input_d_double_vars[[i]] <- input_d_double_vars[[i]][input_d]
+        }  
+        input_d_formula <- SSBtools::substitute_formula_vars(formula_decimal, input_d_double_vars)
+      }
+      
+      
       if (double_priority %in% c(-1, -2)) {
         for (i in seq_along(double_vars)) {
           double_vars[[i]] <- double_vars[[i]][-double_priority]
@@ -473,25 +509,85 @@ SdcForetakPerson = function(data, between  = NULL, within = NULL, by = NULL,
                                           linkedGauss = linkedGauss, collapseAware = collapseAware)
             return(prikkData)
           }
-          a <-         GaussSuppressDec(data, dimVar = dimVar_decimal, freqVar = freqVar, 
-                                        formula = formula_decimal,
-                                                charVar = c(sector, "FRTK_VIRK_UNIK"), 
-                                                weightVar = "narWeight", protectZeros = protectZeros, maxN = -1, 
-                                                secondaryZeros = secondaryZeros,
-                                                primary = Primary_FRTK_VIRK_UNIK_sektor_here, 
-                                                singleton = NULL, singletonMethod = "none", preAggregate = preAggregate,
-                                                sector = sector, private = private, #output = "publish_inner",
-                                        output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
-                                                nRep = nRep, digits = digitsA,  mismatchWarning = digitsB, 
-                                        iWait = iWait,
-                                        k1 = k1, k2 = k2, pPercent =  pPercent, 
-                                        use_freqVar = use_freqVar, 
-                                        candidates = candidates_ignore_vars,
-                                        ignore_vars = ignore_vars,
-                                        avoidHierarchical = TRUE, hierarchical_extend0 = TRUE,
-                                        linkedGauss = linkedGauss, collapseAware = collapseAware, linked_rep = TRUE)
+          
+          
+          if (input_d) {
+            
+            suppressed_from_input_d <- SuppressionFromDecimals(input_decimal,
+                                               freqVar = freqVar,
+                                               formula = input_d_formula,
+                                               avoidHierarchical = TRUE, hierarchical_extend0 = TRUE,
+                                               decVar = WildcardGlobbingVector(names(input_decimal), freqDec),
+                                               preAggregate = preAggregate, digits = digitsB)
+            
+             a <-         special_additional_suppression_special(data,
+                                          suppressedData = suppressed_from_input_d,
+                                          dimVar = dimVar_decimal, freqVar = freqVar, 
+                                          formula = formula_decimal,
+                                          charVar = c(sector, "FRTK_VIRK_UNIK"), 
+                                          weightVar = "narWeight", protectZeros = protectZeros, maxN = -1, 
+                                          secondaryZeros = secondaryZeros,
+                                          primary = Primary_FRTK_VIRK_UNIK_sektor_here, 
+                                          singleton = NULL, singletonMethod = "none", preAggregate = preAggregate,
+                                          sector = sector, private = private, 
+                                          output = "publish_inner", # output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
+                                          nRep = nRep, digits = digitsA,  mismatchWarning = digitsB, 
+                                          iWait = iWait,
+                                          k1 = k1, k2 = k2, pPercent =  pPercent, 
+                                          use_freqVar = use_freqVar, 
+                                          candidates = candidates_ignore_vars,
+                                          ignore_vars = ignore_vars,
+                                          avoidHierarchical = TRUE, hierarchical_extend0 = TRUE,
+                                          linkedGauss = linkedGauss, collapseAware = collapseAware, linked_rep = TRUE)
+           
+          } else {
+            a <-         GaussSuppressDec(data, dimVar = dimVar_decimal, freqVar = freqVar, 
+                                          formula = formula_decimal,
+                                          charVar = c(sector, "FRTK_VIRK_UNIK"), 
+                                          weightVar = "narWeight", protectZeros = protectZeros, maxN = -1, 
+                                          secondaryZeros = secondaryZeros,
+                                          primary = Primary_FRTK_VIRK_UNIK_sektor_here, 
+                                          singleton = NULL, singletonMethod = "none", preAggregate = preAggregate,
+                                          sector = sector, private = private, 
+                                          output = "publish_inner", # output = ifelse(is.null(formula_decimal), "publish_inner", "inner"),
+                                          nRep = nRep, digits = digitsA,  mismatchWarning = digitsB, 
+                                          iWait = iWait,
+                                          k1 = k1, k2 = k2, pPercent =  pPercent, 
+                                          use_freqVar = use_freqVar, 
+                                          candidates = candidates_ignore_vars,
+                                          ignore_vars = ignore_vars,
+                                          avoidHierarchical = TRUE, hierarchical_extend0 = TRUE,
+                                          linkedGauss = linkedGauss, collapseAware = collapseAware, linked_rep = TRUE)
+          }
           
           if(!is.null(formula_decimal)){
+            b <- a$publish
+            a <- a$inner
+            if(any(b$unsafe)){
+              b <- cbind(term_labels = SSBtools::output_term_labels(b), b)
+              b <- b[b$unsafe, , drop = FALSE]
+              b <- b[order(b$freq, decreasing = TRUE), , drop = FALSE]
+              is_diff <- grepl("diff_(1_2|2_1)", b$term_labels)
+              is_diff_extra <- grepl("diff_(1_2|2_1)_[0-9]{3}(:|$)", b$term_labels)
+              is_no_diff <- !is_diff 
+              is_diff_simple <- is_diff & !is_diff_extra
+              
+              s0 <- paste(nrow(b), "unsafe primary cells in GaussSuppressionFromData output")
+              
+              try({
+                b$term_labels <- vapply(seq_len(nrow(b)), function(i) {
+                  vars <- strsplit(b$term_labels[i], ":", fixed = TRUE)[[1]]
+                  paste(paste0(vars, "-", b[i, vars]), collapse = ":")
+                }, character(1))
+              }, silent = TRUE)
+              
+              rlang::warn(c(
+                i = s0,
+                group_message(b, is_no_diff, "vanlige", "x", 10),
+                group_message(b, is_diff_simple, "enkel diff", "!", 5),
+                group_message(b, is_diff_extra, "diff_ekstra", "*", 3)
+              ))
+            }
             # names(a)[names(a) == freqVar] <- "freq"
             return(a[names(a) != "narWeight"])
           }
@@ -754,7 +850,23 @@ candidates_ignore_vars <- function(ignore_vars, ..., crossTable) {
 }
 
 
-
+group_message <- function(b, index, label, symbol, n) {
+  count <- sum(index)
+  if (count == 0L) return(NULL)
+  
+  i <- head(which(index), n)
+  
+  details <- paste(
+    paste0(b$term_labels[i], "(", b$freq[i], ")"),
+    collapse = ", "
+  )
+  
+  if (count > n) {
+    details <- paste0(details, ", ...")
+  }
+  
+  setNames(paste0(count, " ", label, ": ", details), symbol)
+}
 
 
 
