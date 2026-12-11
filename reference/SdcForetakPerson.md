@@ -48,7 +48,9 @@ SdcForetakPerson(
   use_diff_groups = FALSE,
   linkedGauss = FALSE,
   linked_table = 0,
-  collapseAware = TRUE
+  collapseAware = TRUE,
+  decimal_1 = NULL,
+  decimal_2 = NULL
 )
 ```
 
@@ -280,6 +282,20 @@ SdcForetakPerson(
   `collapseAware = TRUE` (default). Ellers vil ikke differanseceller
   være beskyttet. Parameteren er med slik at effekten av denne kan
   undersøkes.
+
+- decimal_1:
+
+  Tidligere desimaltall-output relatert til den første nace-koden, i
+  hendhold til spesifiseringen av `double_vars`. Ny output vil bestå av
+  nye desimaltall for begge-nacekodene, men det er tatt hensyn til
+  `decimal_1` på en slik måte at prikkingen forblir uendret. Når
+  `decimal_1` er input skal det være unødvendig å spesifisere
+  `double_priority`. Se eksempler på
+  [SdcForetakPerson_extra_details](https://statisticsnorway.github.io/SdcForetakPerson/reference/SdcForetakPerson_extra_details.md)
+
+- decimal_2:
+
+  Tidligere desimaltall-output relatert til den andre nace-koden.
 
 ## Value
 

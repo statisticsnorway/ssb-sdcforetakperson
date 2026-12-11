@@ -9,7 +9,7 @@ Sett parameteren allowTotal til TRUE for at kategorier innen (within) foretak sk
 
     <a class="navbar-brand me-2" href="../index.html">SdcForetakPerson</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -80,7 +80,9 @@ Sett parameteren <code>allowTotal</code> til <code>TRUE</code> for at kategorier
 <span>  use_diff_groups <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  linkedGauss <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  linked_table <span class="op">=</span> <span class="fl">0</span>,</span>
-<span>  collapseAware <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  collapseAware <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  decimal_1 <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  decimal_2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -281,6 +283,18 @@ tilknyttet bruken av <code>linkedGauss</code>. Det gir liten mening med annet en
 <code>collapseAware = TRUE</code> (default).
 Ellers vil ikke differanseceller være beskyttet.
 Parameteren er med slik at effekten av denne kan undersøkes.</p></dd>
+
+
+<dt id="arg-decimal-">decimal_1<a class="anchor" aria-label="anchor" href="#arg-decimal-"></a></dt>
+<dd><p>Tidligere desimaltall-output relatert til den første nace-koden, i hendhold til spesifiseringen av <code>double_vars</code>.
+Ny output vil bestå av nye desimaltall for begge-nacekodene, men det er tatt hensyn til <code>decimal_1</code> på en slik måte
+at prikkingen forblir uendret.
+Når <code>decimal_1</code> er input skal det være unødvendig å spesifisere <code>double_priority</code>.
+Se eksempler på <a href="SdcForetakPerson_extra_details.html">SdcForetakPerson_extra_details</a></p></dd>
+
+
+<dt id="arg-decimal-">decimal_2<a class="anchor" aria-label="anchor" href="#arg-decimal-"></a></dt>
+<dd><p>Tidligere desimaltall-output relatert til den andre nace-koden.</p></dd>
 
 </dl></div>
     <div class="section level2">

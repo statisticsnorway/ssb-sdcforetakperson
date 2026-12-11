@@ -46,7 +46,7 @@ decimal <- SdcForetakPerson(a,
   between = ~(arb_fylke + ARB_ARBKOMM) * nar2_begge * sektor + (arb_fylke + ARB_ARBKOMM) * nar3_begge, 
   decimal = TRUE, 
   double_vars = list(nar2_begge = c("SN2007_2", "SN2025_2"), 
-  nar3_begge = c("SN2007_3", "SN2025_3")), 
+                     nar3_begge = c("SN2007_3", "SN2025_3")), 
   use_diff_groups = TRUE, 
   double_priority = 1, 
   nace = "SN2007_2")
@@ -81,7 +81,7 @@ decimal_ <- SdcForetakPerson(a,
   between = ~(arb_fylke + ARB_ARBKOMM) * nar2_begge * sektor + (arb_fylke + ARB_ARBKOMM) * nar3_begge, 
   decimal = TRUE, 
   double_vars = list(nar2_begge = c("SN2007_2", "SN2025_2"), 
-  nar3_begge = c("SN2007_3", "SN2025_3")), 
+                     nar3_begge = c("SN2007_3", "SN2025_3")), 
   use_diff_groups = TRUE, 
   double_priority = 1, 
   nace = "SN2007_2", 
@@ -129,4 +129,63 @@ sum(is.na(outA_1_$roundedSuppressed)) + sum(is.na(outB_1_$roundedSuppressed))
 #> [1] 862
 sum(is.na(outA_2_$roundedSuppressed)) + sum(is.na(outB_2_$roundedSuppressed))
 #> [1] 1467
+
+
+
+####  Bruk av decimal_1 ####
+
+decimal_1 <- SdcForetakPerson(a, 
+  between = ~(arb_fylke + ARB_ARBKOMM) * SN2007_2 * sektor + (arb_fylke + ARB_ARBKOMM) * SN2007_3, 
+  decimal = TRUE, 
+  nace = "SN2007_2") 
+#> [preAggregate 25000*22->7957*8]
+#> [extraAggregate 7957*8->1072*8] Checking .....
+#> GaussSuppression_none: .........................
+  
+decimal_12 <- SdcForetakPerson(a, 
+  between = ~(arb_fylke + ARB_ARBKOMM) * nar2_begge * sektor + (arb_fylke + ARB_ARBKOMM) * nar3_begge, 
+  decimal = TRUE, 
+  double_vars = list(nar2_begge = c("SN2007_2", "SN2025_2"), 
+                     nar3_begge = c("SN2007_3", "SN2025_3")), 
+  use_diff_groups = TRUE, 
+  nace = "SN2007_2",
+  decimal_1 = decimal_1)   
+#> [preAggregate 1072*11->1072*9]
+#> GaussSuppression_none: 
+#> [preAggregate 25000*26->10433*14]
+#> [extraAggregate 10433*14->1702*14] Checking .....
+#> GaussSuppression_none: .........................
+#> -.........................
+  
+
+# Resultatet ble likt som double_priority = 1 
+# Det var decimal_1 i input som medførte dette 
+all.equal(decimal_12, decimal )
+#> [1] TRUE
+ 
+ 
+decimal_12_ <- SdcForetakPerson(a, 
+  between = ~(arb_fylke + ARB_ARBKOMM) * nar2_begge * sektor + (arb_fylke + ARB_ARBKOMM) * nar3_begge, 
+  decimal = TRUE, 
+  double_vars = list(nar2_begge = c("SN2007_2", "SN2025_2"), 
+                     nar3_begge = c("SN2007_3", "SN2025_3")), 
+  use_diff_groups = TRUE, 
+  nace = "SN2007_2",
+  decimal_1 = decimal_1,
+  linkedGauss = TRUE)  
+#> [preAggregate 1072*11->1072*9]
+#> GaussSuppression_none: 
+#> [preAggregate 25000*26->10433*14]
+#> [extraAggregate 10433*14->1702*14] Checking .....
+#> 
+#> ====== Linked GaussSuppression by "super-consistent" algorithm:
+#> 
+#> GaussSuppression_none: .........................
+#> -.........................
+#> -.........................
+  
+# Likt av samme grunn som tidligere    
+all.equal(decimal_12_, decimal_ )     
+#> [1] TRUE
+ 
 ```

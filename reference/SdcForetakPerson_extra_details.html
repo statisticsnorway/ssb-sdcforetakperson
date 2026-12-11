@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SdcForetakPerson</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.6</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -71,7 +71,7 @@ men dobbelt sett av desimaltall produseres.</p></li>
 <span class="r-in"><span>  between <span class="op">=</span> <span class="op">~</span><span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar2_begge</span> <span class="op">*</span> <span class="va">sektor</span> <span class="op">+</span> <span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar3_begge</span>, </span></span>
 <span class="r-in"><span>  decimal <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
 <span class="r-in"><span>  double_vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>nar2_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_2"</span>, <span class="st">"SN2025_2"</span><span class="op">)</span>, </span></span>
-<span class="r-in"><span>  nar3_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_3"</span>, <span class="st">"SN2025_3"</span><span class="op">)</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>                     nar3_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_3"</span>, <span class="st">"SN2025_3"</span><span class="op">)</span><span class="op">)</span>, </span></span>
 <span class="r-in"><span>  use_diff_groups <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
 <span class="r-in"><span>  double_priority <span class="op">=</span> <span class="fl">1</span>, </span></span>
 <span class="r-in"><span>  nace <span class="op">=</span> <span class="st">"SN2007_2"</span><span class="op">)</span></span></span>
@@ -106,7 +106,7 @@ men dobbelt sett av desimaltall produseres.</p></li>
 <span class="r-in"><span>  between <span class="op">=</span> <span class="op">~</span><span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar2_begge</span> <span class="op">*</span> <span class="va">sektor</span> <span class="op">+</span> <span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar3_begge</span>, </span></span>
 <span class="r-in"><span>  decimal <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
 <span class="r-in"><span>  double_vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>nar2_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_2"</span>, <span class="st">"SN2025_2"</span><span class="op">)</span>, </span></span>
-<span class="r-in"><span>  nar3_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_3"</span>, <span class="st">"SN2025_3"</span><span class="op">)</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>                     nar3_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_3"</span>, <span class="st">"SN2025_3"</span><span class="op">)</span><span class="op">)</span>, </span></span>
 <span class="r-in"><span>  use_diff_groups <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
 <span class="r-in"><span>  double_priority <span class="op">=</span> <span class="fl">1</span>, </span></span>
 <span class="r-in"><span>  nace <span class="op">=</span> <span class="st">"SN2007_2"</span>, </span></span>
@@ -154,6 +154,65 @@ men dobbelt sett av desimaltall produseres.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 862</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">outA_2_</span><span class="op">$</span><span class="va">roundedSuppressed</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">outB_2_</span><span class="op">$</span><span class="va">roundedSuppressed</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1467</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co">####  Bruk av decimal_1 ####</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="va">decimal_1</span> <span class="op">&lt;-</span> <span class="fu"><a href="SdcForetakPerson.html">SdcForetakPerson</a></span><span class="op">(</span><span class="va">a</span>, </span></span>
+<span class="r-in"><span>  between <span class="op">=</span> <span class="op">~</span><span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">SN2007_2</span> <span class="op">*</span> <span class="va">sektor</span> <span class="op">+</span> <span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">SN2007_3</span>, </span></span>
+<span class="r-in"><span>  decimal <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>  nace <span class="op">=</span> <span class="st">"SN2007_2"</span><span class="op">)</span> </span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [preAggregate 25000*22-&gt;7957*8]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [extraAggregate 7957*8-&gt;1072*8] Checking .....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GaussSuppression_none: .........................</span>
+<span class="r-in"><span>  </span></span>
+<span class="r-in"><span><span class="va">decimal_12</span> <span class="op">&lt;-</span> <span class="fu"><a href="SdcForetakPerson.html">SdcForetakPerson</a></span><span class="op">(</span><span class="va">a</span>, </span></span>
+<span class="r-in"><span>  between <span class="op">=</span> <span class="op">~</span><span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar2_begge</span> <span class="op">*</span> <span class="va">sektor</span> <span class="op">+</span> <span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar3_begge</span>, </span></span>
+<span class="r-in"><span>  decimal <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>  double_vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>nar2_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_2"</span>, <span class="st">"SN2025_2"</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>                     nar3_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_3"</span>, <span class="st">"SN2025_3"</span><span class="op">)</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>  use_diff_groups <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>  nace <span class="op">=</span> <span class="st">"SN2007_2"</span>,</span></span>
+<span class="r-in"><span>  decimal_1 <span class="op">=</span> <span class="va">decimal_1</span><span class="op">)</span>   </span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [preAggregate 1072*11-&gt;1072*9]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GaussSuppression_none: </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [preAggregate 25000*26-&gt;10433*14]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [extraAggregate 10433*14-&gt;1702*14] Checking .....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GaussSuppression_none: .........................</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -.........................</span>
+<span class="r-in"><span>  </span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Resultatet ble likt som double_priority = 1 </span></span></span>
+<span class="r-in"><span><span class="co"># Det var decimal_1 i input som medførte dette </span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">decimal_12</span>, <span class="va">decimal</span> <span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span> </span></span>
+<span class="r-in"><span> </span></span>
+<span class="r-in"><span><span class="va">decimal_12_</span> <span class="op">&lt;-</span> <span class="fu"><a href="SdcForetakPerson.html">SdcForetakPerson</a></span><span class="op">(</span><span class="va">a</span>, </span></span>
+<span class="r-in"><span>  between <span class="op">=</span> <span class="op">~</span><span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar2_begge</span> <span class="op">*</span> <span class="va">sektor</span> <span class="op">+</span> <span class="op">(</span><span class="va">arb_fylke</span> <span class="op">+</span> <span class="va">ARB_ARBKOMM</span><span class="op">)</span> <span class="op">*</span> <span class="va">nar3_begge</span>, </span></span>
+<span class="r-in"><span>  decimal <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>  double_vars <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>nar2_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_2"</span>, <span class="st">"SN2025_2"</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>                     nar3_begge <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SN2007_3"</span>, <span class="st">"SN2025_3"</span><span class="op">)</span><span class="op">)</span>, </span></span>
+<span class="r-in"><span>  use_diff_groups <span class="op">=</span> <span class="cn">TRUE</span>, </span></span>
+<span class="r-in"><span>  nace <span class="op">=</span> <span class="st">"SN2007_2"</span>,</span></span>
+<span class="r-in"><span>  decimal_1 <span class="op">=</span> <span class="va">decimal_1</span>,</span></span>
+<span class="r-in"><span>  linkedGauss <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>  </span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [preAggregate 1072*11-&gt;1072*9]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GaussSuppression_none: </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [preAggregate 25000*26-&gt;10433*14]</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [extraAggregate 10433*14-&gt;1702*14] Checking .....</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ====== Linked GaussSuppression by "super-consistent" algorithm:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> GaussSuppression_none: .........................</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -.........................</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> -.........................</span>
+<span class="r-in"><span>  </span></span>
+<span class="r-in"><span><span class="co"># Likt av samme grunn som tidligere    </span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">decimal_12_</span>, <span class="va">decimal_</span> <span class="op">)</span>     </span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
+<span class="r-in"><span> </span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
